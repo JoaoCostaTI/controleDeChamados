@@ -9,8 +9,7 @@ def encontrarUltimoID():
     if CHAMADOS:
         return max(CHAMADOS.keys())
     else:
-        return print("Cadastre ao menos 1 chamado! ")
-
+        ULTIMO_ID_VALIDO = 1000
 
 try:
     with open('baseDeDados.json', 'r', encoding='utf-8') as arquivo:
@@ -42,20 +41,24 @@ def menu():
 def abrirChamado():
     cabecalho("ABERTURA NOVO CHAMADO")
 
-    solicitante = str(input('Seu nome: '))
-    ativoAssociado = str(input('Equipamento com defeito: '))
-    titulo = str(input('Titulo do chamado: '))
-    descricao = str(input('Descrição detalhada: '))
+    solicitante = str(input('Seu nome: ')).strip()
+    ativoAssociado = str(input('Equipamento com defeito: ')).strip()
+    titulo = str(input('Titulo do chamado: ')).strip()
+    descricao = str(input('Descrição detalhada: ')).strip()
+
+    #Status Inicial
+    chamadoAtual = {}
+    chamadoAtual["solicitante"] = solicitante
+    chamadoAtual['ativo'] = ativoAssociado
+    chamadoAtual['titulo'] = titulo
+    chamadoAtual['descricao'] = descricao
+    chamadoAtual['status'] = "Aberto"
 
     #ID do chamado
     encontrarUltimoID()
-    print(f"Chamado #{ULTIMO_ID_VALIDO}")
-
-    #Status Inicial
-
-    CHAMADOS[ULTIMO_ID_VALIDO] = ULTIMO_ID_VALIDO[solicitante]
-    CHAMADOS[ULTIMO_ID_VALIDO] = ULTIMO_ID_VALIDO[ativoAssociado]
-    CHAMADOS[ULTIMO_ID_VALIDO] = ULTIMO_ID_VALIDO[titulo]
-    CHAMADOS[ULTIMO_ID_VALIDO] = ULTIMO_ID_VALIDO[descricao]
+    id = ULTIMO_ID_VALIDO + 1
+    CHAMADOS[id] = chamadoAtual
+    salvarDados()
+    print(f"Chamado #{id} Criado com sucesso! ")
     
 

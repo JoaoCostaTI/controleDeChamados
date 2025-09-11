@@ -16,6 +16,7 @@ while True:
             print('')
         elif op == 2:
             cabecalho('REGISTRAR CHAMADO')
+            abrirChamado()
         elif op == 3:
             cabecalho('BUSCAR CHAMADO')
         else:

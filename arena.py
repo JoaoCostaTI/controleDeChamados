@@ -14,7 +14,7 @@ CHAMADOS = {
 
 
 ultimoID = max(CHAMADOS)
-CHAMADOS[ultimoID+1] = CHAMADOS['titulo'] = "Computador"
+CHAMADOS[ultimoID] = ultimoID + 1
 
 
 print(CHAMADOS)
