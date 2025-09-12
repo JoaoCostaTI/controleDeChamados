@@ -1,25 +1,7 @@
-CHAMADOS = {
-    1000 : {
-        "titulo": "Computador Não Liga",
-        "status": "Aberto",
-        "Tecnico": 'Joao'
-    },
-    1001 : {
-        "titulo": "Impressora atolada",
-        "status": 'Aberto',
-        "tecnico": 'Joao' 
-        }
-}
-
-
-
-ultimoID = max(CHAMADOS)
-CHAMADOS[ultimoID] = ultimoID + 1
-
-
-print(CHAMADOS)
-
-for r in CHAMADOS:
-    print(r)
-
-print(ultimoID)
+with open('geradorID.txt', 'w') as arquivo:
+    for id in range(1000, 1000000000):
+        arquivo.write(str(id) + "\n")
+    
+with open('geradorID.txt', 'r') as arquivo:
+    for id in arquivo:
+        print(type(id))
