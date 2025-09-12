@@ -13,7 +13,7 @@ while True:
             break
         elif op == 1:
             cabecalho('LISTA DE CHAMADOS')
-            print('')
+            listarChamados()
         elif op == 2:
             cabecalho('REGISTRAR CHAMADO')
             abrirChamado()
