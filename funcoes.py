@@ -97,10 +97,33 @@ def percorrerChamados(status = ""):
     print('-'*85)
     print(f'Digite um ID para ver detalhes | [V]oltar ao menu')
     op = str(input('SUA OPÇÃO: ')).strip().lower()
+    if op == 'v':
+        print('Retornando ao menu anterior...')
+        return
     detalhesChamado(op)
 
 def atualizarChamado(id = ""):  
     print(f'--- ATUALIZAR CHAMADO #{id} ---')
+    print('O que você deseja fazer? ')
+    print('[1] - Fechar chamado\n[2] - Adicionar histórico (Observações)\n[0] - Cancelar')
+    op = int(input('SUA OPÇÃO: '))
+    if op == 0:
+        print('Voltando ao menu anterior...')
+        return
+    elif op == 1:
+        chamadoAtual = CHAMADOS[id]
+        chamadoAtual['status'] = 'Fechado'
+        CHAMADOS[id] = chamadoAtual
+        print(f'Alterado com sucesso para {chamadoAtual['status']}...')
+        salvarDados()
+    elif op == 2:
+        chamadoAtual = CHAMADOS[id]
+        chamadoAtual['obs'] = str(input('Digite as observações: ')).strip()
+        CHAMADOS[id] = chamadoAtual
+        print('Adicionado com sucesso...')
+        salvarDados()
+    else:
+        print('Nenhuma opção válida! Tente novamente. ')
 
 def detalhesChamado(id = ""):
     print('-'*85)
@@ -115,6 +138,11 @@ def detalhesChamado(id = ""):
     print('-'*85)
     print(f"Status: {chamadoDetalhado['status']}")
     print(f"Abertura: {chamadoDetalhado['data']}")
+    try: 
+        print('-'*85)
+        print(f'--- Observações --- \n- {chamadoDetalhado['obs']}')
+    except KeyError:
+        pass
     print('-'*85)
     print('AÇÕES: [A]tualizar chamado | [V]oltar para a lista')
     print()
@@ -122,10 +150,12 @@ def detalhesChamado(id = ""):
     if op == 'v':
         print('Voltando para a listagem...')
         return
-    elif op not in 'v' or op not in 'a':
+    elif op == 'a':
+        atualizarChamado(id)
+    else:
         print('XXX - Opção inválida! Tente novamente - XXX')
-        return
-    atualizarChamado(id)
+        return    
+    
 
 def listarChamados():
     while True:

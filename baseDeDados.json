@@ -4,7 +4,8 @@
         "setor": "INFORMÁTICA",
         "data": "12/9/2025 - 10:42",
         "descricao": "cabo de rede pc",
-        "status": "Aberto"
+        "status": "Fechado",
+        "obs": "Foi colocado o cabo de rede, mas resta pendente a canaleta"
     },
     "1002": {
         "solicitante": "MARIA",
